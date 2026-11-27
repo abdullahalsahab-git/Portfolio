@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abdullah Al Sahab (Siam) — HR &amp; Organizational Development</title>
+<meta name="description" content="Portfolio of Abdullah Al Sahab (Siam) — BBA student at Eastern University, Dhaka, majoring in Human Resource Management with a focus on Organizational Development." />
+
+<!-- Favicon (little green "S" in the browser tab) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23047857'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+
+<!-- ============================================================
+  HOW TO EDIT THIS WEBSITE (quick guide)
+  1. COLORS        → go to ":root" at the top of the <style> block below.
+  2. TEXT          → search for "EDIT:" comments in the HTML.
+  3. EMAIL/LINKEDIN → search for "EDIT: YOUR EMAIL" and "EDIT: YOUR LINKEDIN".
+  4. PROJECTS      → search for "const PROJECTS" inside the <script> block.
+  5. BACKGROUNDS   → search for "BACKGROUND COLOR" in the CSS — every tint,
+                     dot pattern and decorative circle is there.
+  Everything else (3D, animations, menu) works automatically.
+  ============================================================= -->
+
+<!-- Fonts: Poppins for headings, Inter for body text -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* ==========================================================
+   1. COLORS — change your whole site here
+   ========================================================== */
+:root{
+  --emerald:        #047857;   /* main emerald — big sections, heading accents */
+  --emerald-light:  #10B981;   /* lighter accent — icons, shapes */
+  --emerald-deep:   #06342A;   /* dark emerald — featured card, footer */
+  --tangerine:      #F28500;   /* buttons, small highlights */
+  --tangerine-ink:  #A85E00;   /* darker tangerine for SMALL text (readability) */
+  --white:          #FFFFFF;
+  --mist:           #F0F7F3;   /* softest emerald tint — hero, skills, contact */
+  --paper:          #E3F0E9;   /* deeper mint tint — education, projects */
+  --text:           #182420;   /* near-black body text */
+  --muted:          #55675F;   /* secondary text */
+  --line:           rgba(4,120,87,.14);  /* soft borders */
+  --shadow:         0 10px 30px rgba(6,52,42,.08);
+  --radius:         22px;
+  --font-head:      'Poppins', sans-serif;
+  --font-body:      'Inter', sans-serif;
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px} /* 84px = space for sticky navbar when jumping to a section */
+body{
+  font-family:var(--font-body);
+  color:var(--text);
+  background:var(--white);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--emerald);color:var(--white)}
+:focus-visible{outline:2px solid var(--tangerine);outline-offset:3px;border-radius:4px}
+img,svg{display:block}
+a{color:var(--emerald);text-decoration:none}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;letter-spacing:-.02em}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.section{padding:96px 0}
+
+/* Sections sit above their own background decorations */
+.section,.interests{position:relative}
+.section>.container,.interests>.container{position:relative;z-index:1}
+
+/* Section headers */
+.kicker{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--emerald);margin-bottom:14px;
+}
+.kicker::before{content:"";width:34px;height:2px;background:var(--tangerine)}
+h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--text)}
+.section-sub{color:var(--muted);max-width:560px;margin-top:14px}
+
+/* ==========================================================
+   3. BACKGROUND COLOR LAYERS
+   Change the mood of the whole site from here:
+   - .bg-mist  = softest green tint
+   - .bg-paper = deeper mint tint
+   - .bg-dots  = subtle emerald dot pattern (edit fill-opacity
+                 in the SVG below — 0.09 = very light)
+   ========================================================== */
+.bg-mist{background:var(--mist)}
+.bg-paper{background:var(--paper)}
+.bg-dots{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='2' fill='%23047857' fill-opacity='0.09'/%3E%3C/svg%3E");
+}
+
+/* ---- Decorative flat shapes (circles & rings) -------------
+   All flat colors from your palette, no gradients.
+   EDIT: change the rgba() numbers to adjust color/opacity,
+   or delete any rule to remove that shape. */
+.hero::before,.hero::after,
+#about::before,#about::after,
+#education::before,#education::after,
+#skills::before,#skills::after,
+#projects::before,
+.interests::before,.interests::after,
+#contact::before,#contact::after{
+  content:"";position:absolute;z-index:0;border-radius:50%;pointer-events:none;
+}
+/* Hero: big emerald wash circle + small tangerine ring */
+.hero{background:var(--mist)}
+.hero::before{width:620px;height:620px;background:rgba(4,120,87,.07);left:-180px;bottom:-220px}
+.hero::after{width:90px;height:90px;border:16px solid rgba(242,133,0,.18);left:4%;top:22%}
+/* About (white): mint circle top-right + emerald ring bottom-left */
+#about{overflow:hidden}
+#about::before{width:460px;height:460px;background:var(--paper);right:-160px;top:-150px}
+#about::after{width:60px;height:60px;border:12px solid rgba(16,185,129,.28);left:5%;bottom:48px}
+/* Education: white circle fades the dots + tiny tangerine dot */
+#education{overflow:hidden}
+#education::before{width:400px;height:400px;background:rgba(255,255,255,.55);left:-140px;top:-140px}
+#education::after{width:26px;height:26px;background:rgba(242,133,0,.4);right:12%;bottom:70px}
+/* Skills: emerald-light circle + tangerine ring */
+#skills{background:var(--mist);overflow:hidden}
+#skills::before{width:320px;height:320px;background:rgba(16,185,129,.12);right:-90px;top:60px}
+#skills::after{width:80px;height:80px;border:14px solid rgba(242,133,0,.2);left:-24px;bottom:60px}
+/* Projects: white circle bottom-right over the dots */
+#projects{overflow:hidden}
+#projects::before{width:440px;height:440px;background:rgba(255,255,255,.5);right:-150px;bottom:-180px}
+/* Interests (solid emerald): faint white circle + tangerine corner */
+.interests{overflow:hidden}
+.interests::before{width:340px;height:340px;background:rgba(255,255,255,.06);right:-100px;top:-110px}
+.interests::after{width:170px;height:170px;background:rgba(242,133,0,.22);left:-70px;bottom:-70px}
+/* Contact: emerald wash circle + tangerine ring */
+#contact{background:var(--mist);overflow:hidden}
+#contact::before{width:520px;height:520px;background:rgba(4,120,87,.06);left:-180px;bottom:-240px}
+#contact::after{width:100px;height:100px;border:16px solid rgba(242,133,0,.16);right:6%;top:60px}
+
+/* ==========================================================
+   4. BUTTONS
+   ========================================================== */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 26px;border-radius:999px;border:none;cursor:pointer;
+  font:600 1rem var(--font-body);
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+/* Tangerine button — text uses dark emerald so contrast stays high */
+.btn-primary{background:var(--tangerine);color:var(--emerald-deep)}
+.btn-primary:hover{background:#DB7600;box-shadow:0 10px 22px rgba(6,52,42,.16)}
+/* White outlined button */
+.btn-outline{background:var(--white);color:var(--emerald);border:2px solid rgba(4,120,87,.35)}
+.btn-outline:hover{border-color:var(--emerald);background:var(--emerald);color:var(--white)}
+.btn-sm{padding:10px 20px;font-size:.9rem}
+.btn-ghost{background:transparent;color:var(--muted);padding:10px 18px}
+.btn-ghost:hover{color:var(--text)}
+
+/* ==========================================================
+   5. NAVBAR
+   ========================================================== */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease, box-shadow .3s ease;
+  animation:navIn .7s ease both;
+}
+@keyframes navIn{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.navbar.scrolled{border-bottom-color:var(--line);box-shadow:0 4px 20px rgba(6,52,42,.06)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:700 1.35rem var(--font-head);color:var(--emerald)}
+.logo-dot{color:var(--tangerine)}
+.nav-links{display:flex;gap:6px;list-style:none}
+.nav-link{
+  position:relative;display:block;padding:8px 14px;
+  font:500 .95rem var(--font-body);color:var(--text);
+  transition:color .2s ease;
+}
+.nav-link::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;
+  background:var(--tangerine);transform:scaleX(0);transform-origin:left;
+  transition:transform .25s ease;
+}
+.nav-link:hover{color:var(--emerald)}
+.nav-link:hover::after{transform:scaleX(1)}
+.nav-link.active{color:var(--emerald)}
+.nav-link.active::after{transform:scaleX(1)}
+/* Hamburger (mobile) */
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:10px}
+.nav-toggle span{width:24px;height:2px;background:var(--emerald);transition:transform .3s ease, opacity .3s ease}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ==========================================================
+   6. HERO (3D)
+   ========================================================== */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-content{position:relative;z-index:1;max-width:640px;padding-top:68px}
+.hero-eyebrow{font:600 .95rem var(--font-body);color:var(--muted);margin-bottom:14px}
+.hero-name{font-size:clamp(2.5rem,6.5vw,4.4rem);font-weight:800;color:var(--text)}
+.hero-name em{font-style:normal;color:var(--emerald)}
+.hero-nick{font:500 1.1rem var(--font-body);color:var(--muted);margin-top:8px}
+.hero-nick strong{color:var(--tangerine-ink)}
+.hero-role{
+  font:600 clamp(1.05rem,2vw,1.3rem) var(--font-head);color:var(--emerald);
+  margin-top:22px;
+}
+.hero-role .sep{color:var(--tangerine);margin:0 8px}
+.hero-intro{color:var(--muted);font-size:1.08rem;margin-top:14px;max-width:520px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.hero-meta{
+  display:flex;align-items:center;gap:8px;margin-top:38px;
+  font:500 .9rem var(--font-body);color:var(--muted);
+}
+.hero-meta .icon{width:16px;height:16px;color:var(--emerald-light)}
+/* scroll hint */
+.scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+}
+.scroll-hint .line{width:2px;height:44px;background:rgba(4,120,87,.18);position:relative;overflow:hidden;border-radius:2px}
+.scroll-hint .line::after{
+  content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;
+  background:var(--tangerine);animation:scrollDrop 1.8s ease-in-out infinite;
+}
+@keyframes scrollDrop{0%{top:-40%}100%{top:110%}}
+/* CSS fallback shapes — only shown if WebGL / Three.js is unavailable */
+.hero-fallback{display:none;position:absolute;inset:0;z-index:0;pointer-events:none}
+.no-webgl .hero-fallback{display:block}
+.fb{position:absolute;border-radius:50%}
+.fb-1{width:300px;height:300px;border:12px solid rgba(16,185,129,.3);right:10%;top:18%;animation:fbSpin 26s linear infinite}
+.fb-2{width:120px;height:120px;border:26px solid rgba(4,120,87,.18);right:26%;bottom:22%;animation:fbBob 5s ease-in-out infinite}
+.fb-3{width:40px;height:40px;background:var(--tangerine);right:18%;top:30%;animation:fbBob 4s ease-in-out .8s infinite}
+@keyframes fbSpin{to{transform:rotate(360deg)}}
+@keyframes fbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* ==========================================================
+   7. ABOUT
+   ========================================================== */
+.about-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.about-statement{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;color:var(--emerald);line-height:1.35}
+.about-text p{color:var(--muted);margin-bottom:18px;font-size:1.03rem}
+.about-text p strong{color:var(--text)}
+.facts{margin-top:28px;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.fact dt{font:600 .82rem var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--emerald)}
+.fact dd{font-weight:500;color:var(--text)}
+
+/* ==========================================================
+   8. EDUCATION (timeline)
+   ========================================================== */
+.timeline{margin-top:56px}
+.tl-item{display:grid;grid-template-columns:150px 44px 1fr;padding-bottom:48px}
+.tl-item:last-child{padding-bottom:0}
+.tl-year{font:600 .95rem var(--font-head);color:var(--emerald);text-align:right;padding-top:3px}
+.tl-track{position:relative}
+.tl-track::before{
+  content:"";position:absolute;left:50%;top:20px;bottom:-4px;width:2px;
+  background:rgba(4,120,87,.16);transform:translateX(-50%);
+}
+.tl-item:last-child .tl-track::before{display:none}
+.tl-dot{
+  position:absolute;left:50%;top:5px;transform:translateX(-50%);
+  width:14px;height:14px;border-radius:50%;
+  background:var(--white);border:3px solid var(--emerald);z-index:1;
+}
+.tl-dot--now{border-color:var(--tangerine)}
+.tl-dot--now::after{
+  content:"";position:absolute;inset:-7px;border-radius:50%;
+  border:2px solid rgba(242,133,0,.4);animation:pulse 2s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.tl-body h3{font-size:1.18rem;font-weight:600}
+.tl-school{color:var(--muted);margin-top:4px}
+.tl-note{color:var(--muted);font-size:.95rem;margin-top:10px;max-width:560px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{
+  font:600 .76rem var(--font-body);padding:4px 12px;border-radius:999px;
+  color:var(--emerald);border:1px solid rgba(4,120,87,.3);background:rgba(255,255,255,.7);
+}
+.badge--now{color:var(--tangerine-ink);border-color:rgba(242,133,0,.45);background:rgba(255,255,255,.7)}
+
+/* ==========================================================
+   9. SKILLS (floating 3D tags)
+   ========================================================== */
+.skill-field{display:flex;flex-wrap:wrap;gap:20px;margin-top:52px;perspective:900px}
+.bob{animation:bob 5.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.tag{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:14px 22px;border-radius:18px;
+  background:var(--white);border:1px solid var(--line);
+  box-shadow:0 6px 18px rgba(6,52,42,.06);
+  font:600 .95rem var(--font-body);color:var(--text);
+  transition:box-shadow .25s ease,border-color .25s ease;
+}
+.tag:hover{border-color:rgba(242,133,0,.5);box-shadow:0 14px 30px rgba(6,52,42,.12)}
+.tag .icon{color:var(--emerald-light);width:22px;height:22px}
+.tag--lg{padding:18px 26px;border-radius:22px}
+.tag--lg .icon{color:var(--tangerine);width:24px;height:24px}
+.tag--lg .tag-txt{display:flex;flex-direction:column;line-height:1.35}
+.tag--lg small{font:500 .78rem var(--font-body);color:var(--muted)}
+.skill-hint{margin-top:34px;font-size:.88rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.skill-hint .icon{width:16px;height:16px;color:var(--tangerine-ink)}
+
+/* ==========================================================
+   10. PROJECTS (asymmetric cards)
+   ========================================================== */
+.projects-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:24px;margin-top:52px}
+.p-card{
+  position:relative;display:flex;flex-direction:column;gap:14px;
+  padding:32px;border-radius:var(--radius);overflow:hidden;
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.p-card--feature{grid-row:1 / 3;background:var(--emerald-deep);border-color:transparent;justify-content:space-between}
+.p-ghost{
+  position:absolute;top:6px;right:20px;
+  font:800 4.4rem var(--font-head);color:rgba(4,120,87,.07);
+  pointer-events:none;line-height:1;
+}
+.p-card--feature .p-ghost{color:rgba(255,255,255,.07)}
+.p-type{font:700 .74rem var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--tangerine-ink)}
+.p-card--feature .p-type{color:#F9A85F}
+.p-card h3{font-size:1.28rem;font-weight:600;max-width:26ch}
+.p-card--feature h3{color:var(--white);font-size:1.5rem;max-width:20ch}
+.p-desc{color:var(--muted);font-size:.97rem}
+.p-card--feature .p-desc{color:rgba(255,255,255,.8)}
+.p-points{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:10px}
+.p-points li{
+  position:relative;padding-left:22px;color:rgba(255,255,255,.85);font-size:.93rem;
+}
+.p-points li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--tangerine)}
+.p-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.p-meta{font:500 .82rem var(--font-body);color:var(--muted)}
+.p-card--feature .p-meta{color:rgba(255,255,255,.6)}
+
+/* 3D tilt behavior (activated by JavaScript on devices with a mouse) */
+[data-tilt]{will-change:transform}
+
+/* ==========================================================
+   11. INTERESTS (emerald band)
+   ========================================================== */
+.interests{background:var(--emerald);color:var(--white);padding:84px 0}
+.interests .kicker{color:rgba(255,255,255,.85)}
+.interests h2{color:var(--white)}
+.interests .section-sub{color:rgba(255,255,255,.75)}
+.interests-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:56px;align-items:center}
+.int-list{display:grid;grid-template-columns:repeat(3,1fr)}
+.int{padding:0 26px;border-left:1px solid rgba(255,255,255,.22)}
+.int:first-child{border-left:none;padding-left:0}
+.int-icon{
+  width:46px;height:46px;border-radius:14px;
+  background:rgba(255,255,255,.13);display:grid;place-items:center;
+  color:var(--tangerine);margin-bottom:16px;
+}
+.int-icon .icon{width:22px;height:22px}
+.int h3{font-size:1.02rem;font-weight:600;color:var(--white)}
+.int p{font-size:.88rem;color:rgba(255,255,255,.78);margin-top:8px;line-height:1.55}
+
+/* ==========================================================
+   12. CONTACT
+   ========================================================== */
+.contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px;margin-top:12px;align-items:start}
+.contact-lead{color:var(--muted);margin:16px 0 34px;max-width:420px}
+.c-row{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.c-row:last-of-type{border-bottom:1px solid var(--line)}
+.c-ic{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  background:rgba(16,185,129,.12);color:var(--emerald);
+  display:grid;place-items:center;
+}
+.c-ic .icon{width:20px;height:20px}
+.c-row span{display:block;font:600 .76rem var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.c-row a,.c-row strong{font-weight:600;color:var(--emerald);transition:color .2s ease}
+.c-row a:hover{color:var(--tangerine-ink)}
+/* form */
+.form-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow)}
+.form-card h3{font-size:1.1rem;margin-bottom:22px}
+.field{margin-bottom:18px}
+.field label{display:block;font:600 .84rem var(--font-body);margin-bottom:7px;color:var(--text)}
+.field input,.field textarea{
+  width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #D8E3DE;
+  font:400 .96rem var(--font-body);color:var(--text);background:var(--white);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--emerald);
+  box-shadow:0 0 0 4px rgba(16,185,129,.15);
+}
+.form-card .btn{width:100%;justify-content:center}
+
+/* ==========================================================
+   13. FOOTER
+   ========================================================== */
+.footer{background:var(--emerald-deep);color:rgba(255,255,255,.72);padding:34px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer strong{color:var(--white);font-family:var(--font-head)}
+.footer-note{font-size:.85rem}
+.to-top{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid rgba(255,255,255,.3);color:var(--white);
+  transition:border-color .2s ease, transform .2s ease, color .2s ease;
+}
+.to-top:hover{border-color:var(--tangerine);color:var(--tangerine);transform:translateY(-3px)}
+
+/* ==========================================================
+   14. MODAL (project details)
+   ========================================================== */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;
+  background:rgba(6,52,42,.6);backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.modal-overlay.show{opacity:1;pointer-events:auto}
+.modal{
+  position:relative;width:100%;max-width:580px;max-height:86vh;overflow-y:auto;
+  background:var(--white);border-radius:var(--radius);padding:38px;
+  transform:translateY(24px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.3,1);
+}
+.modal-overlay.show .modal{transform:translateY(0) scale(1)}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:var(--white);color:var(--muted);
+  display:grid;place-items:center;cursor:pointer;transition:color .2s,border-color .2s;
+}
+.modal-close:hover{color:var(--text);border-color:var(--emerald)}
+.modal h3{font-size:1.35rem;margin:10px 0 6px;padding-right:40px}
+.modal-meta{font:500 .85rem var(--font-body);color:var(--muted);margin-bottom:18px}
+.modal-body p{color:var(--muted);margin-bottom:14px;font-size:.96rem}
+.modal-actions{display:flex;align-items:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+
+/* ==========================================================
+   15. TOAST (small notification)
+   ========================================================== */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translate(-50%,90px);
+  z-index:300;display:flex;align-items:center;gap:12px;
+  background:var(--emerald-deep);color:var(--white);
+  padding:14px 22px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.22);
+  font:500 .93rem var(--font-body);max-width:min(92vw,480px);
+  opacity:0;transition:transform .35s cubic-bezier(.2,.8,.3,1), opacity .35s ease;
+  pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast .icon{color:var(--tangerine);width:20px;height:20px}
+
+/* ==========================================================
+   16. SCROLL REVEAL
+   ========================================================== */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1);transition-delay:var(--rd,0s)}
+[data-reveal="left"]{transform:translateX(-32px)}
+[data-reveal="right"]{transform:translateX(32px)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ==========================================================
+   17. RESPONSIVE
+   ========================================================== */
+@media (max-width:900px){
+  .section{padding:76px 0}
+  .about-grid,.contact-grid,.interests-grid{grid-template-columns:1fr;gap:40px}
+  .projects-grid{grid-template-columns:1fr}
+  .p-card--feature{grid-row:auto}
+  .int-list{grid-template-columns:1fr;gap:30px}
+  .int{border-left:none;padding:0;border-top:1px solid rgba(255,255,255,.18);padding-top:26px}
+  .int:first-child{border-top:none;padding-top:0}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-links{
+    position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;
+    background:var(--white);border-bottom:1px solid var(--line);
+    padding:8px 24px 16px;box-shadow:0 20px 40px rgba(6,52,42,.1);
+    opacity:0;transform:translateY(-10px);pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .nav-links.open{opacity:1;transform:translateY(0);pointer-events:auto}
+  .nav-link{padding:13px 4px;border-bottom:1px solid var(--line)}
+  .nav-link::after{display:none}
+  #hero-canvas{opacity:.45} /* shapes sit behind text on phones, softly */
+  .hero-content{padding-top:90px}
+  .scroll-hint{display:none}
+  .tl-item{grid-template-columns:32px 1fr;gap:0 12px}
+  .tl-year{display:none}
+  .tl-track::before{left:6px}
+  .tl-dot{left:6px}
+  .fact{grid-template-columns:110px 1fr}
+  .form-card{padding:26px}
+  .modal{padding:28px}
+  /* slightly smaller background circles on phones */
+  .hero::before{width:420px;height:420px;left:-160px;bottom:-180px}
+  #contact::before{width:380px;height:380px;bottom:-200px}
+}
+
+/* ==========================================================
+   18. REDUCED MOTION (accessibility)
+   ========================================================== */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG ICON SPRITE (all icons used on the page — stroke style, no emoji) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="3" x2="12" y2="21"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-present" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A5.5 5.5 0 1 0 7 11.5c.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4v1"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></symbol>
+</svg>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <!-- EDIT: your short name / logo text -->
+    <a href="#home" class="logo">Siam<span class="logo-dot">.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about"      class="nav-link">About</a></li>
+      <li><a href="#education"  class="nav-link">Education</a></li>
+      <li><a href="#skills"     class="nav-link">Skills</a></li>
+      <li><a href="#projects"   class="nav-link">Projects</a></li>
+      <li><a href="#contact"    class="nav-link">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= 1. HERO (3D) ================= -->
+<header class="hero" id="home">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+  <!-- CSS fallback shapes (only visible if WebGL is not available) -->
+  <div class="hero-fallback" aria-hidden="true">
+    <span class="fb fb-1"></span><span class="fb fb-2"></span><span class="fb fb-3"></span>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <!-- EDIT: your name and intro lines -->
+      <p class="hero-eyebrow" data-reveal>Hello, I'm</p>
+      <h1 class="hero-name" data-reveal style="--rd:.08s">Abdullah Al <em>Sahab</em></h1>
+      <p class="hero-nick" data-reveal style="--rd:.16s">— most people call me <strong>Siam</strong></p>
+
+      <p class="hero-role" data-reveal style="--rd:.24s">
+        BBA Student <span class="sep">|</span> HR &amp; Organizational Development
+      </p>
+
+      <!-- EDIT: your one-line intro -->
+      <p class="hero-intro" data-reveal style="--rd:.32s">
+        I study how organizations really work — and how good HR helps the people inside them grow.
+      </p>
+
+      <div class="hero-actions" data-reveal style="--rd:.42s">
+        <a href="#projects" class="btn btn-primary">View My Work <svg class="icon"><use href="#i-arrow-r"/></svg></a>
+        <a href="#contact"  class="btn btn-outline">Contact Me</a>
+      </div>
+
+      <div class="hero-meta" data-reveal style="--rd:.52s">
+        <svg class="icon"><use href="#i-pin"/></svg>
+        Eastern University, Dhaka &nbsp;·&nbsp; Expected 2028
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <span class="line"></span>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= 2. ABOUT ================= -->
+<section class="section" id="about">
+  <div class="container">
+    <span class="kicker" data-reveal>01 · About me</span>
+    <div class="about-grid" style="margin-top:36px">
+      <h2 class="about-statement" data-reveal="left">
+        "Building my career around one question: what makes organizations — and the people in them — work better?"
+      </h2>
+      <div class="about-text" data-reveal="right" style="--rd:.15s">
+        <!-- EDIT: your About text. Keep it honest — this is written for someone
+             early in their career, focused on education and potential. -->
+        <p>
+          I'm <strong>Abdullah Al Sahab</strong> — though almost everyone knows me as <strong>Siam</strong>.
+          I'm a BBA student at <strong>Eastern University, Dhaka</strong>, majoring in
+          <strong>Human Resource Management</strong> and planning to graduate in <strong>2028</strong>.
+        </p>
+        <p>
+          My main interest is <strong>Organizational Development</strong>: how organizations change, adapt,
+          and create environments where people can do meaningful work. I'm at the very start of my career —
+          no full-time experience <em>yet</em> — but I'm building my foundation seriously through coursework,
+          academic research, and student projects.
+        </p>
+        <!-- EDIT: personal lines — make these yours -->
+        <p>
+          Outside of my studies, I'm usually playing strategy games, exploring how different cultures live
+          and work, or teaching myself something new online. The same curiosity follows me everywhere:
+          <strong>why do people do what they do — and what helps them do it better?</strong>
+        </p>
+
+        <dl class="facts">
+          <div class="fact"><dt>Based in</dt><dd>Dhaka, Bangladesh</dd></div>
+          <div class="fact"><dt>Studying</dt><dd>BBA · Major in HRM, Eastern University</dd></div>
+          <div class="fact"><dt>Focus</dt><dd>Organizational Development</dd></div>
+          <div class="fact"><dt>Graduating</dt><dd>2028 (expected)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. EDUCATION ================= -->
+<section class="section bg-paper bg-dots" id="education">
+  <div class="container">
+    <span class="kicker" data-reveal>02 · Education</span>
+    <h2 data-reveal style="--rd:.1s">My academic path</h2>
+    <p class="section-sub" data-reveal style="--rd:.2s">
+      From science school in Ishwardi to business school in Dhaka — a path that taught me
+      both analytical thinking and how people tick.
+    </p>
+
+    <!-- EDIT: your institutions, years and notes -->
+    <div class="timeline">
+      <div class="tl-item" data-reveal>
+        <div class="tl-year">2024 — 2028<br><small style="color:var(--muted);font-weight:500">(expected)</small></div>
+        <div class="tl-track"><span class="tl-dot tl-dot--now"></span></div>
+        <div class="tl-body">
+          <h3>Bachelor of Business Administration (BBA)</h3>
+          <p class="tl-school">Eastern University, Dhaka</p>
+          <p class="tl-note">
+            Majoring in Human Resource Management, with a personal focus on Organizational
+            Development. Coursework includes principles of management and organizational behavior.
+          </p>
+          <div class="badges">
+            <span class="badge badge--now">In progress</span>
+            <span class="badge">Major: HRM</span>
+            <span class="badge">Focus: Organizational Development</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item" data-reveal style="--rd:.12s">
+        <div class="tl-year">2020 — 2022</div>
+        <div class="tl-track"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>Higher Secondary Certificate (HSC)</h3>
+          <p class="tl-school">Ishwardi Government College</p>
+          <div class="badges">
+            <span class="badge">Completed</span>
+            <span class="badge">Science</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item" data-reveal style="--rd:.24s">
+        <div class="tl-year">2018 — 2020</div>
+        <div class="tl-track"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>Secondary School Certificate (SSC)</h3>
+          <p class="tl-school">North Bengle Paper Mills High School</p>
+          <div class="badges">
+            <span class="badge">Completed</span>
+            <span class="badge">Science</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. SKILLS ================= -->
+<section class="section" id="skills">
+  <div class="container">
+    <span class="kicker" data-reveal>03 · Skills</span>
+    <h2 data-reveal style="--rd:.1s">What I bring to the table</h2>
+    <p class="section-sub" data-reveal style="--rd:.2s">
+      Still growing, but already useful. These are the skills I use every week in
+      coursework, group projects, and presentations.
+    </p>
+
+    <!-- EDIT: your real skills. The three big tags are your strongest — keep them honest. -->
+    <div class="skill-field" data-reveal style="--rd:.3s">
+      <!-- Featured (larger) tags -->
+      <div class="bob" style="--d:0s"><div class="tag tag--lg" data-tilt data-tilt-max="7">
+        <svg class="icon"><use href="#i-chat"/></svg>
+        <span class="tag-txt"><strong>Communication</strong><small>Core strength — writing, speaking, listening</small></span>
+      </div></div>
+      <div class="bob" style="--d:.6s"><div class="tag tag--lg" data-tilt data-tilt-max="7">
+        <svg class="icon"><use href="#i-table"/></svg>
+        <span class="tag-txt"><strong>MS Office</strong><small>Word · Excel · PowerPoint — daily tools</small></span>
+      </div></div>
+      <div class="bob" style="--d:1.2s"><div class="tag tag--lg" data-tilt data-tilt-max="7">
+        <svg class="icon"><use href="#i-globe"/></svg>
+        <span class="tag-txt"><strong>English</strong><small>Working proficiency — reading &amp; writing</small></span>
+      </div></div>
+
+      <!-- Regular tags — add or remove freely by copy-pasting one block -->
+      <div class="bob" style="--d:.3s"><div class="tag" data-tilt data-tilt-max="10">
+        <svg class="icon"><use href="#i-search"/></svg>Research &amp; Analysis</div></div>
+      <div class="bob" style="--d:.9s"><div class="tag" data-tilt data-tilt-max="10">
+        <svg class="icon"><use href="#i-present"/></svg>Presentation Design</div></div>
+      <div class="bob" style="--d:1.5s"><div class="tag" data-tilt data-tilt-max="10">
+        <svg class="icon"><use href="#i-users"/></svg>Teamwork</div></div>
+      <div class="bob" style="--d:.45s"><div class="tag" data-tilt data-tilt-max="10">
+        <svg class="icon"><use href="#i-clock"/></svg>Time Management</div></div>
+      <div class="bob" style="--d:1.05s"><div class="tag" data-tilt data-tilt-max="10">
+        <svg class="icon"><use href="#i-bulb"/></svg>Problem Solving</div></div>
+    </div>
+
+    <p class="skill-hint" data-reveal>
+      <svg class="icon"><use href="#i-cursor"/></svg> Move your mouse over the tags — they tilt in 3D.
+    </p>
+  </div>
+</section>
+
+<!-- ================= 5. PROJECTS ================= -->
+<section class="section bg-paper bg-dots" id="projects">
+  <div class="container">
+    <span class="kicker" data-reveal>04 · Projects</span>
+    <h2 data-reveal style="--rd:.1s">Academic projects</h2>
+    <p class="section-sub" data-reveal style="--rd:.2s">
+      No job history here — just real coursework I'm proud of. Click <strong>View</strong> to see
+      what I did and what I learned from each one.
+    </p>
+
+    <!-- EDIT: your project titles & one-line descriptions.
+         Full details (the popup text) live in the JS under "const PROJECTS". -->
+    <div class="projects-grid">
+      <!-- Featured project (dark emerald card) -->
+      <article class="p-card p-card--feature" data-tilt data-tilt-max="4" data-reveal>
+        <span class="p-ghost">01</span>
+        <div>
+          <span class="p-type">HR Case Study</span>
+          <h3>Employee Motivation in a Growing Garments Factory</h3>
+          <p class="p-desc">
+            Analyzed rising absenteeism in a mid-size factory scenario and proposed
+            motivation strategies using established HR frameworks.
+          </p>
+        </div>
+        <ul class="p-points">
+          <li>Diagnosed root causes with Maslow's hierarchy &amp; Herzberg's two-factor theory</li>
+          <li>Recommended practical fixes for recognition, growth paths, and fair process</li>
+          <li>Presented findings and defended my reasoning in a class Q&amp;A</li>
+        </ul>
+        <div class="p-foot">
+          <span class="p-meta">Course project · Individual · 2025</span>
+          <button class="btn btn-primary btn-sm" data-project="p1">View <svg class="icon"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="p-card" data-tilt data-tilt-max="6" data-reveal style="--rd:.12s">
+        <span class="p-ghost">02</span>
+        <div>
+          <span class="p-type">Group Presentation</span>
+          <h3>How Organizational Culture Shapes Performance</h3>
+          <p class="p-desc">
+            Researched how company culture drives employee performance and presented
+            change-management recommendations to my class.
+          </p>
+        </div>
+        <div class="p-foot">
+          <span class="p-meta">Group project · Team of 4 · 2025</span>
+          <button class="btn btn-outline btn-sm" data-project="p2">View <svg class="icon"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="p-card" data-tilt data-tilt-max="6" data-reveal style="--rd:.24s">
+        <span class="p-ghost">03</span>
+        <div>
+          <span class="p-type">Research Report</span>
+          <h3>Employee Engagement in Bangladeshi Startups</h3>
+          <p class="p-desc">
+            A semester-long report surveying what keeps young professionals engaged,
+            based on questionnaire data I collected and analyzed.
+          </p>
+        </div>
+        <div class="p-foot">
+          <span class="p-meta">Research report · Individual · 2025</span>
+          <button class="btn btn-outline btn-sm" data-project="p3">View <svg class="icon"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. INTERESTS ================= -->
+<section class="interests" id="interests">
+  <div class="container">
+    <div class="interests-grid">
+      <div data-reveal>
+        <span class="kicker">05 · Beyond the books</span>
+        <h2>What keeps me curious</h2>
+        <p class="section-sub">
+          The things I do for fun tend to feed the same obsession: people, systems,
+          and why they behave the way they do.
+        </p>
+      </div>
+      <!-- EDIT: your interests -->
+      <div class="int-list" data-reveal style="--rd:.15s">
+        <div class="int">
+          <div class="int-icon"><svg class="icon"><use href="#i-gamepad"/></svg></div>
+          <h3>Strategy Gaming</h3>
+          <p>My favorite way to practice planning, patience, and decision-making under pressure.</p>
+        </div>
+        <div class="int">
+          <div class="int-icon"><svg class="icon"><use href="#i-landmark"/></svg></div>
+          <h3>Culture &amp; Places</h3>
+          <p>Curious how people live and work across cultures — it shapes how I think about organizations.</p>
+        </div>
+        <div class="int">
+          <div class="int-icon"><svg class="icon"><use href="#i-book"/></svg></div>
+          <h3>Learning</h3>
+          <p>Online courses, HR podcasts, and books about how good companies are built.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. CONTACT ================= -->
+<section class="section" id="contact">
+  <div class="container">
+    <span class="kicker" data-reveal>06 · Contact</span>
+    <div class="contact-grid">
+      <div data-reveal="left">
+        <h2>Let's talk.</h2>
+        <!-- EDIT: your contact pitch -->
+        <p class="contact-lead">
+          I'm always happy to connect with fellow students, mentors, or anyone who
+          cares about building better workplaces. Whether you have advice, a question,
+          or an opportunity for a student — my inbox is open.
+        </p>
+
+        <!-- EDIT: YOUR EMAIL — change both the text and the data-email attribute -->
+        <div class="c-row">
+          <div class="c-ic"><svg class="icon"><use href="#i-mail"/></svg></div>
+          <div><span>Email</span><a id="emailLink" href="mailto:siam@example.com" data-email="siam@example.com">siam@example.com</a></div>
+        </div>
+        <!-- EDIT: YOUR LINKEDIN — change the href and the text -->
+        <div class="c-row">
+          <div class="c-ic"><svg class="icon"><use href="#i-linkedin"/></svg></div>
+          <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">linkedin.com/in/your-handle</a></div>
+        </div>
+        <div class="c-row">
+          <div class="c-ic"><svg class="icon"><use href="#i-pin"/></svg></div>
+          <div><span>Location</span><strong>Dhaka, Bangladesh</strong></div>
+        </div>
+      </div>
+
+      <!-- Simple contact form (opens the visitor's email app with the message pre-filled) -->
+      <form class="form-card" id="contactForm" data-reveal="right" style="--rd:.15s" novalidate>
+        <h3>Send me a message</h3>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input type="text" id="f-name" name="name" placeholder="e.g. Rahim Ahmed" required />
+        </div>
+        <div class="field">
+          <label for="f-email">Your email</label>
+          <input type="email" id="f-email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" placeholder="Write your message here…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message <svg class="icon"><use href="#i-send"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= 8. FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <!-- EDIT: your name — the year updates automatically -->
+    <div><strong>Abdullah Al Sahab (Siam)</strong> · <span id="year"></span></div>
+    <div class="footer-note">Built with plain HTML, CSS &amp; JavaScript — no frameworks.</div>
+    <a href="#home" class="to-top" aria-label="Back to top"><svg class="icon"><use href="#i-arrow-up"/></svg></a>
+  </div>
+</footer>
+
+<!-- ================= PROJECT DETAILS MODAL ================= -->
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="p-type" id="modalType"></span>
+    <h3 id="modalTitle"></h3>
+    <p class="modal-meta" id="modalMeta"></p>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-sm" id="modalRequest">
+        Request full report <svg class="icon"><use href="#i-send"/></svg>
+      </button>
+      <button class="btn btn-ghost btn-sm" id="modalDismiss">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TOAST ================= -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="icon"><use href="#i-check"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- Three.js from CDN (for the 3D hero) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+/* ============================================================
+   EDIT: PROJECT DETAILS — the text shown inside the popup.
+   Add a link or PDF URL later by adding a line to the body text.
+   ============================================================ */
+const PROJECTS = {
+  p1: {
+    type: "HR Case Study",
+    title: "Employee Motivation in a Growing Garments Factory",
+    meta: "Course project · Individual · 2025",
+    body: [
+      "For this HRM course project, I analyzed a realistic scenario of rising absenteeism and low morale in a mid-size garments factory that had grown quickly.",
+      "I diagnosed the root causes using Maslow's hierarchy of needs and Herzberg's two-factor theory, then proposed practical HR interventions: a simple recognition program, clearer growth paths for operators, and a fairer shift-allocation process.",
+      "What I learned: motivation problems are rarely about salary alone — recognition, growth, and fair process matter just as much. Defending my analysis in the class Q&A also taught me to think on my feet."
+    ]
+  },
+  p2: {
+    type: "Group Presentation",
+    title: "How Organizational Culture Shapes Performance",
+    meta: "Group project · Team of 4 · 2025",
+    body: [
+      "Our team of four researched how organizational culture — values, norms, and everyday habits — directly affects employee performance, using real company examples.",
+      "I led the research on change management and built the final slide deck, making sure the story flowed logically from problem to recommendation.",
+      "What I learned: culture is not a poster on a wall; it's what gets rewarded every day. I also learned how much a clear, well-designed presentation changes how ideas are received."
+    ]
+  },
+  p3: {
+    type: "Research Report",
+    title: "Employee Engagement in Bangladeshi Startups",
+    meta: "Research report · Individual · 2025",
+    body: [
+      "A semester-long research report exploring what keeps young professionals engaged in Bangladeshi startups — a sector known for fast growth and fast burnout.",
+      "I designed a questionnaire, collected responses from young professionals, and analyzed the data to identify the strongest engagement drivers, such as learning opportunities and having a voice in decisions.",
+      "What I learned: honest data beats assumptions. Some of my initial hypotheses were simply wrong — and finding that out was the most valuable part of the project."
+    ]
+  }
+};
+
+/* ============================================================
+   BASIC SETUP
+   ============================================================ */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* Footer year — updates automatically */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ============================================================
+   NAVBAR: shadow on scroll + mobile menu + active link spy
+   ============================================================ */
+const navbar  = document.getElementById('navbar');
+const toggle  = document.getElementById('navToggle');
+const navMenu = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+toggle.addEventListener('click', () => {
+  const open = navMenu.classList.toggle('open');
+  toggle.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+});
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navMenu.classList.remove('open');
+  toggle.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+}));
+
+/* Highlight the nav link of the section currently on screen */
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      document.querySelectorAll('.nav-link').forEach(l =>
+        l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+['about','education','skills','projects','contact'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) spy.observe(el);
+});
+
+/* ============================================================
+   SCROLL REVEAL — sections fade & slide in
+   ============================================================ */
+const reveal = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('in');
+      reveal.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));
+
+/* ============================================================
+   3D TILT — cards and skill tags react to the mouse
+   (only on devices with a real mouse/trackpad)
+   ============================================================ */
+if (canHover && !reducedMotion) {
+  document.querySelectorAll('[data-tilt]').forEach(el => {
+    const max = parseFloat(el.dataset.tiltMax || 8);
+    el.addEventListener('pointerenter', () => { el.style.transition = 'transform .12s ease'; });
+    el.addEventListener('pointermove', e => {
+      const r  = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width  - 0.5;
+      const py = (e.clientY - r.top)  / r.height - 0.5;
+      el.style.transform =
+        `perspective(700px) rotateX(${(-py * max).toFixed(2)}deg) rotateY(${(px * max).toFixed(2)}deg) translateY(-4px)`;
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.transition = 'transform .5s ease';
+      el.style.transform = '';
+    });
+  });
+}
+
+/* ============================================================
+   TOAST — small notification message
+   ============================================================ */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg) {
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
+}
+
+/* ============================================================
+   PROJECT MODAL — "View" buttons open real details
+   ============================================================ */
+const overlay   = document.getElementById('modalOverlay');
+const modalBody = document.getElementById('modalBody');
+let lastTrigger = null;
+let currentProject = null;
+
+function openModal(id, trigger) {
+  const p = PROJECTS[id];
+  if (!p) return;
+  currentProject = id;
+  lastTrigger = trigger;
+  document.getElementById('modalType').textContent = p.type;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalMeta').textContent = p.meta;
+  modalBody.innerHTML = p.body.map(t => `<p>${t}</p>`).join('') +
+    '<p style="font-size:.85rem"><em>Full report available on request — use the button below.</em></p>';
+  overlay.classList.add('show');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modalClose').focus();
+}
+function closeModal() {
+  overlay.classList.remove('show');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (lastTrigger) lastTrigger.focus();
+}
+document.querySelectorAll('[data-project]').forEach(btn =>
+  btn.addEventListener('click', () => openModal(btn.dataset.project, btn)));
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalDismiss').addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && overlay.classList.contains('show')) closeModal();
+});
+
+/* "Request full report" → pre-fills the contact form and scrolls to it */
+document.getElementById('modalRequest').addEventListener('click', () => {
+  const p = PROJECTS[currentProject];
+  closeModal();
+  const msg = document.getElementById('f-message');
+  msg.value = `Hi Siam, I'd love to read your full report on "${p.title}". Could you share it with me?`;
+  document.getElementById('contact').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  setTimeout(() => document.getElementById('f-name').focus(), 600);
+  showToast('I added a request message to the contact form — just add your name and send.');
+});
+
+/* ============================================================
+   CONTACT FORM — validates, then opens the visitor's email app
+   with everything pre-filled (no backend needed)
+   ============================================================ */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('f-name').value.trim();
+  const mail = document.getElementById('f-email').value.trim();
+  const msg  = document.getElementById('f-message').value.trim();
+  if (!name || !msg || !/^\S+@\S+\.\S+$/.test(mail)) {
+    showToast('Please fill in your name, a valid email, and a message.');
+    return;
+  }
+  const to      = document.getElementById('emailLink').dataset.email;
+  const subject = encodeURIComponent(`Message from ${name} — Portfolio`);
+  const body    = encodeURIComponent(`${msg}\n\n— ${name}\n${mail}`);
+  window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+  showToast('Opening your email app… if nothing happens, email me directly.');
+  e.target.reset();
+});
+
+/* ============================================================
+   3D HERO — Three.js floating shapes
+   Performance care: pixel ratio capped, fewer shapes on phones,
+   and rendering pauses when the hero is off-screen or the tab is hidden.
+   ============================================================ */
+(function initHero() {
+  const hero    = document.getElementById('home');
+  const canvas  = document.getElementById('hero-canvas');
+  const isSmall = () => window.innerWidth < 768;
+
+  /* Graceful fallback if Three.js can't load or WebGL is unavailable */
+  function fallback() { hero.classList.add('no-webgl'); }
+  if (!window.THREE) return fallback();
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  } catch (err) { return fallback(); }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall() ? 1.5 : 2));
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0, 9);
+
+  /* Lighting: soft white key light + warm tangerine & cool emerald fills */
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  const key = new THREE.DirectionalLight(0xffffff, 0.85);
+  key.position.set(4, 6, 6);
+  scene.add(key);
+  const warm = new THREE.PointLight(0xF28500, 0.7, 30);  warm.position.set(-5, -3, 4); scene.add(warm);
+  const cool = new THREE.PointLight(0x10B981, 0.55, 30); cool.position.set(5, 3, 3);   scene.add(cool);
+
+  /* Materials — EDIT colors here to change the 3D shapes */
+  const M = (color, extra = {}) =>
+    new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.4, metalness: 0.12 }, extra));
+  const matE  = M(0x047857);                        // emerald
+  const matEL = M(0x10B981, { flatShading: true }); // emerald light
+  const matT  = M(0xF28500);                        // tangerine
+  const matW  = M(0xffffff, { roughness: 0.3 });    // white
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  /* EDIT: the shapes — add/remove/reposition freely.
+     p = position [x,y,z] · s = rotation speed (rad/sec) · f = float speed */
+  const defs = [
+    { g: new THREE.TorusGeometry(1.25, 0.4, 24, 64),  m: matE,  p: [3.0,  0.5,  0.0], s: 0.22, f: 0.45 },
+    { g: new THREE.TorusGeometry(2.30, 0.05, 12, 72), m: matEL, p: [3.2,  0.3, -2.2], s: 0.05, f: 0.20, tilt: [1.35, 0, 0] },
+    { g: new THREE.TorusGeometry(0.62, 0.20, 20, 48), m: matT,  p: [4.9, -1.5, -0.9], s: 0.35, f: 0.50 },
+    { g: new THREE.IcosahedronGeometry(0.85, 0),      m: matEL, p: [1.9,  2.2, -1.4], s: 0.28, f: 0.60 },
+    { g: new THREE.SphereGeometry(0.38, 24, 24),      m: matT,  p: [5.3,  1.9, -1.6], s: 0.40, f: 0.55 },
+    { g: new THREE.SphereGeometry(0.50, 24, 24),      m: matW,  p: [1.5, -2.1, -1.6], s: 0.20, f: 0.35 },
+    { g: new THREE.IcosahedronGeometry(0.40, 0),      m: matE,  p: [5.6,  0.2,  1.0], s: 0.35, f: 0.55 }
+  ];
+  const shapes = defs.map((d, i) => {
+    if (isSmall() && i >= 5) return null;             // fewer shapes on phones
+    const mesh = new THREE.Mesh(d.g, d.m);
+    mesh.position.set(...d.p);
+    if (d.tilt) mesh.rotation.set(...d.tilt);
+    mesh.userData = { ...d, baseY: d.p[1], off: i * 1.7 };
+    group.add(mesh);
+    return mesh;
+  }).filter(Boolean);
+
+  /* Mouse parallax — the whole group gently turns toward the pointer */
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  window.addEventListener('pointermove', e => {
+    tx = e.clientX / window.innerWidth  - 0.5;
+    ty = e.clientY / window.innerHeight - 0.5;
+  }, { passive: true });
+
+  /* Pause rendering when hero leaves the viewport or the tab is hidden */
+  let heroVisible = true;
+  new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }).observe(hero);
+
+  function resize() {
+    const w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    const s = isSmall() ? 0.8 : 1;
+    group.scale.set(s, s, s);
+    group.position.x = isSmall() ? -1.6 : 0;          // center shapes behind text on mobile
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* Animation loop */
+  const clock = new THREE.Clock();
+  let t = 0;
+  function frame() {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    t += dt;
+    cx += (tx - cx) * 0.04;
+    cy += (ty - cy) * 0.04;
+    group.rotation.y =  cx * 0.35;
+    group.rotation.x =  cy * 0.25;
+    shapes.forEach(sh => {
+      const d = sh.userData;
+      sh.rotation.x += d.s * dt;
+      sh.rotation.y += d.s * dt * 1.3;
+      sh.position.y  = d.baseY + Math.sin(t * d.f + d.off) * 0.35;
+    });
+    renderer.render(scene, camera);
+  }
+
+  if (reducedMotion) { frame(); return; }             // static frame for reduced motion
+  (function loop() {
+    if (heroVisible && !document.hidden) frame();
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
